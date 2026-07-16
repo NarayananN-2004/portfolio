@@ -52,16 +52,50 @@ li button:hover{
     color: #000000;
 }
 
-
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 5px;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.menu-toggle:hover {
+    transform: scale(1.1);
+}
+.menu-toggle:focus {
+    outline: none;
+}
 
 @media (max-width: 768px) {
     .container {
-        flex-direction: column;
-        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    .menu-toggle {
+        display: flex;
     }
     .navbar-nav {
-        flex-wrap: wrap;
-        justify-content: center;
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100%;
+        align-items: center;
         gap: 15px;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        margin-top: 0;
+        padding: 0;
+        transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease-in-out, padding 0.3s ease, margin 0.3s ease;
+    }
+    .navbar-nav.active {
+        max-height: 250px;
+        opacity: 1;
+        margin-top: 15px;
+        padding: 15px 0 5px 0;
+        border-top: 1px dashed rgba(255, 255, 255, 0.3);
     }
 }

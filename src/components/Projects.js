@@ -60,7 +60,7 @@ const Projects = () => {
 
         {projects.map((project) => (
           <li key={project.id}>
-            <div className="card" style={{ width: '18rem' }}>
+            <div className="card">
               <img src={project.img} className="card-img-top" alt={project.title} />
               <div className="card-body">
                 <h5 className="card-title">{project.title.toUpperCase()}</h5>

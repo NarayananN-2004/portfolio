@@ -101,28 +101,90 @@
   .landing-container {
     flex-direction: column;
     background: linear-gradient(180deg, #ffffff 50%, #000000 50%);
+    overflow-x: hidden;
   }
   
   .left-side {
-    padding: 10% 5%;
+    padding: 8% 5%;
     text-align: center;
   }
   
   .cta-container {
     justify-content: center;
+    gap: 12px;
   }
   
   .right-side {
-    padding: 10% 0;
+    padding: 40px 0 80px 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 350px;
   }
   
   .image-wrapper {
-    width: 250px;
-    height: 250px;
+    width: 220px;
+    height: 220px;
+    border-width: 6px;
   }
   
   .landing-title {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
+  }
+
+  .intro-text {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    line-height: 1.6;
+  }
+
+  /* Scale down tech stock icon SVGs responsively */
+  .animated-logo svg,
+  .animated-html-logo svg,
+  .animated-github-logo svg,
+  .animated-css-logo svg,
+  .animated-python-logo svg,
+  .animated-git-logo svg,
+  .animated-bootstrap-logo svg {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  /* Center-relative positioning vectors around the 220px circle */
+  .animated-logo {
+    bottom: 50px;
+    right: calc(50% - 130px);
+  }
+
+  .animated-html-logo {
+    bottom: 50px;
+    left: calc(50% - 130px);
+  }
+
+  .animated-github-logo {
+    top: calc(50% - 18px);
+    left: calc(50% - 145px);
+  }
+
+  .animated-css-logo {
+    top: 30px;
+    left: calc(50% - 110px);
+  }
+
+  .animated-python-logo {
+    top: 30px;
+    right: calc(50% - 110px);
+  }
+
+  .animated-git-logo {
+    top: calc(50% - 18px);
+    right: calc(50% - 145px);
+  }
+
+  .animated-bootstrap-logo {
+    top: 0px;
+    left: calc(50% - 18px);
   }
 }
 

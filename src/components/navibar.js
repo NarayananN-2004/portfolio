@@ -2,31 +2,39 @@ import React from 'react';
 import './navibar.css';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import { FaBars, FaTimes } from 'react-icons/fa';
+
 const Navibar = () => {
     const [isDarkMode, setIsDarkMode] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
+
     useEffect(() => {
         document.body.style.backgroundColor = isDarkMode ? 'black' : 'white';
         document.body.style.color = isDarkMode ? 'white' : 'black';
     }, [isDarkMode]);
+
     return (
         <nav className="navbar">
             <div className="container">
                 <Link className="navbar-brand" to="/">
                     My Portfolio
                 </Link>
-                <ul className="navbar-nav">
+                <button className="menu-toggle" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu">
+                    {isOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
+                </button>
+                <ul className={`navbar-nav ${isOpen ? 'active' : ''}`}>
                     <li className="nav-item">
-                        <Link className="nav-link" to="/about">
+                        <Link className="nav-link" to="/about" onClick={() => setIsOpen(false)}>
                             About
                         </Link>
                     </li>
                     <li className="nav-item">
-                        <Link className="nav-link" to="/projects">
+                        <Link className="nav-link" to="/projects" onClick={() => setIsOpen(false)}>
                             Projects
                         </Link>
                     </li>
                     <li className="nav-item">
-                        <Link className="nav-link" to="/contact">
+                        <Link className="nav-link" to="/contact" onClick={() => setIsOpen(false)}>
                             Contact
                         </Link>
                     </li>
