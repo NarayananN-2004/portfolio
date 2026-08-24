@@ -52,6 +52,19 @@ li button:hover{
     color: #000000;
 }
 
+.resume-btn {
+    border: 2px solid white;
+    padding: 6px 16px !important;
+    border-radius: 20px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.resume-btn:hover {
+    background-color: white !important;
+    color: #ff0000 !important;
+}
+
 .menu-toggle {
     display: none;
     background: transparent;
@@ -72,30 +85,59 @@ li button:hover{
 
 @media (max-width: 768px) {
     .container {
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         width: 100%;
+        justify-content: space-between;
+        padding: 0 10px;
+    }
+    .navbar-brand {
+        font-size: 1.2rem;
+        white-space: nowrap;
     }
     .menu-toggle {
-        display: flex;
+        display: none !important;
     }
     .navbar-nav {
         display: flex !important;
-        flex-direction: column !important;
-        width: 100%;
+        flex-direction: row !important;
         align-items: center;
-        gap: 15px;
-        max-height: 0;
-        opacity: 0;
-        overflow: hidden;
-        margin-top: 0;
+        gap: 8px;
+        width: auto;
+        max-height: none !important;
+        opacity: 1 !important;
+        overflow: visible !important;
+        margin: 0;
         padding: 0;
-        transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease-in-out, padding 0.3s ease, margin 0.3s ease;
+        border: none !important;
     }
-    .navbar-nav.active {
-        max-height: 250px;
-        opacity: 1;
-        margin-top: 15px;
-        padding: 15px 0 5px 0;
-        border-top: 1px dashed rgba(255, 255, 255, 0.3);
+    .nav-item {
+        display: flex;
+        align-items: center;
+    }
+    .nav-link {
+        font-size: 13px;
+        white-space: nowrap;
+    }
+    .resume-btn {
+        border-width: 1px;
+        padding: 3px 8px !important;
+        border-radius: 12px;
+        font-size: 13px !important;
+    }
+}
+
+@media (max-width: 400px) {
+    .navbar-brand {
+        font-size: 1.05rem;
+    }
+    .navbar-nav {
+        gap: 5px;
+    }
+    .nav-link {
+        font-size: 11px;
+    }
+    .resume-btn {
+        padding: 2px 6px !important;
+        font-size: 11px !important;
     }
 }

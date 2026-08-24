@@ -3,6 +3,7 @@ import './navibar.css';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { FaBars, FaTimes } from 'react-icons/fa';
+import resumePdf from '../227004067_NARAYANAN.N.pdf';
 
 const Navibar = () => {
     const [isDarkMode, setIsDarkMode] = useState(false);
@@ -37,6 +38,11 @@ const Navibar = () => {
                         <Link className="nav-link" to="/contact" onClick={() => setIsOpen(false)}>
                             Contact
                         </Link>
+                    </li>
+                    <li className="nav-item">
+                        <a className="nav-link resume-btn" href={resumePdf} download="227004067_NARAYANAN.N.pdf" target="_blank" rel="noopener noreferrer">
+                            Resume
+                        </a>
                     </li>
                     <li className="nav-item">
                         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=brightness_6" />
