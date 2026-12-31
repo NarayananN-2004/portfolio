@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { FiArrowDown } from 'react-icons/fi';
+import { useEffect, useState } from 'react';
+import { FiArrowLeft, FiArrowRight, FiArrowDown } from 'react-icons/fi';
 import { SocialLinks } from './Contact';
-import portrait from '../art/narayanan.webp';
-import chip from '../art/chip.webp';
-import sunset from '../art/sunset.webp';
+import meadow from '../art/meadow.webp';
+import sky from '../art/sky.webp';
+import ink from '../art/ink.webp';
 
 function Signature() {
   return (
@@ -14,69 +14,23 @@ function Signature() {
   );
 }
 
-function Globe() {
-  return (
-    <svg className="globe" viewBox="-60 -60 120 120" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <circle r="54" />
-      {[14, 27, 38, 47, 52].map(rx => <ellipse key={rx} rx={rx} ry="54" />)}
-      {[-49,-41,-29,-15,0,15,29,41,49].map(y => {
-        const x = Math.sqrt(54 ** 2 - y ** 2);
-        return <path key={y} d={`M${-x} ${y}h${2 * x}`} />;
-      })}
-      <path d="M0 -54V54" />
-    </svg>
-  );
-}
+const covers = [
+  { style: 'meadow', image: meadow, label: 'Rolling hills' },
+  { style: 'sky', image: sky, label: 'Lavender sky' },
+  { style: 'ink', image: ink, label: 'Blue poster' },
+];
 
-function Sticker() {
-  const edges = Array.from({ length: 40 }, (_, i) => {
-    const angle = (i / 20) * Math.PI;
-    const r = i % 2 ? 42 : 50;
-    return `${50 + r * Math.cos(angle)},${50 + r * Math.sin(angle)}`;
-  });
-  return (
-    <svg className="sticker" viewBox="0 0 100 100">
-      <polygon points={edges.join(' ')} fill="var(--accent)" />
-      <g fill="#141412">
-        <ellipse cx="41" cy="39" rx="3.2" ry="9" />
-        <ellipse cx="59" cy="39" rx="3.2" ry="9" />
-        <path d="M26 53C30 79 70 79 74 53M22 55l8-3m40 0 8 3" fill="none" stroke="#141412" strokeWidth="3.6" strokeLinecap="round" />
-      </g>
-    </svg>
-  );
-}
+const titles = ['Web Developer', 'React Developer', 'ECE Student'];
 
-function Gallery() {
-  return (
-    <div className="fan" aria-hidden="true">
-      <div className="print circuit"><img alt="" src={chip} /></div>
-      <div className="print orange">
-        <span>&lt;/&gt;</span><Globe /><span>WWW</span>
-      </div>
-      <div className="print portrait"><img alt="" src={portrait} /><Sticker /></div>
-      <div className="print paper">
-        <svg className="spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0Q12 12 24 12Q12 12 12 24Q12 12 0 12Q12 12 12 0" /></svg>
-        <svg viewBox="-50 -50 100 100" fill="currentColor">
-          {Array.from({length: 6}, (_, i) => <rect key={i} x="-6" y="-49" width="12" height="98" transform={`rotate(${i * 30})`} />)}
-        </svg>
-        <div className="barcode" />
-      </div>
-      <div className="print sun"><img alt="" src={sunset} /></div>
-    </div>
-  );
-}
-
-const roles = ['Web Developer', 'ECE Student', 'IoT Developer', 'Robotics Enthusiast'];
-
-function Roles() {
-  const [role, setRole] = useState(0);
+function Role() {
+  const [index, setIndex] = useState(0);
   useEffect(() => {
     const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     if (!motion) return;
     let timer;
     function cycle() {
       clearInterval(timer);
-      if (!motion.matches) timer = setInterval(() => setRole(i => (i + 1) % roles.length), 3100);
+      if (!motion.matches) timer = setInterval(() => setIndex(i => (i + 1) % titles.length), 3800);
     }
     cycle();
     motion.addEventListener('change', cycle);
@@ -85,47 +39,54 @@ function Roles() {
       clearInterval(timer);
     };
   }, []);
+
   return (
-    <div className="role" key={role} aria-label={roles[role]}>
-      {roles[role].split('').map((letter, i) => <span aria-hidden="true" style={{'--index': i}} key={i}>{letter}</span>)}
+    <div className="specialties">
+      <span className="changing-title"><span key={index}>{titles[index]}</span></span>
+      <svg viewBox="-12 -12 24 24" width="18" height="18" aria-hidden="true">
+        {[0, 45, 90, 135].map(angle => <path key={angle} transform={`rotate(${angle})`} d="M0 -11V11" stroke="currentColor" strokeWidth="3.5" />)}
+      </svg>
+      <span>IoT &amp; Robotics</span>
     </div>
   );
 }
 
 export default function Hero() {
-  const poster = useRef(null);
-  useEffect(() => {
-    const node = poster.current;
-    function parallax() {
-      if (window.scrollY <= window.innerHeight * 1.4) {
-        node.style.setProperty('--scroll', Math.min(window.scrollY / window.innerHeight, 1));
-      }
-    }
-    parallax();
-    window.addEventListener('scroll', parallax, { passive: true });
-    return () => window.removeEventListener('scroll', parallax);
-  }, []);
+  const [index, setIndex] = useState(0);
+  const cover = covers[index];
+  function step(delta) {
+    setIndex(i => (i + delta + covers.length) % covers.length);
+  }
 
   return (
-    <section id="home" className="frame">
-      <div ref={poster} className="poster">
-        <div className="headline">
-          <h1 aria-label="Creative portfolio">
-            {'PORTFOLIO'.split('').map((letter, i) => (
-              <span aria-hidden="true" key={i} style={{'--index': i}}>{letter}</span>
-            ))}
-          </h1>
-          <Signature />
-        </div>
-        <Gallery />
+    <section id="home" aria-label="Creative portfolio" className={`hero ${cover.style}`}>
+      <div className="landscape" aria-hidden="true">
+        {covers.map(({ style, image }, i) => (
+          <img alt="" key={style} className={index === i ? 'visible' : ''} src={image} fetchPriority={i === 0 ? 'high' : 'low'} />
+        ))}
       </div>
-      <div className="hero-bottom">
+      <div className="hero-type">
+        <div className="edition">Portfolio {new Date().getFullYear()}</div>
+        <h1 key={cover.style} aria-label="Narayanan N">
+          <span className="wordmark" aria-hidden="true">
+            {'Narayanan N'.split('').map((letter, i) => <span key={i} style={{ '--index': i }}>{letter}</span>)}
+          </span>
+          {cover.style === 'ink' && <Signature />}
+        </h1>
+        <Role />
+        <a className="explore" href="#projects">View projects <FiArrowDown /></a>
+      </div>
+      <div className="frame hero-bottom">
         <SocialLinks compact />
-        <div className="identity">
-          <p>Narayanan N<span>.</span></p>
-          <Roles />
+        <a className="discover" aria-label="Scroll to About" href="#about"><span />Scroll to explore</a>
+        <div className="art-controls">
+          <div aria-live="polite" aria-atomic="true" className="position">
+            <span className="sr-only">{cover.label} cover, </span>
+            0{index + 1} <span className="track" style={{'--slide': index}} /> <span>03</span>
+          </div>
+          <button onClick={() => step(-1)} className="circle" aria-label="Previous portfolio cover"><FiArrowLeft /></button>
+          <button onClick={() => step(1)} className="circle" aria-label="Next portfolio cover"><FiArrowRight /></button>
         </div>
-        <a className="direction" href="#about">Scroll down <span className="circle"><FiArrowDown /></span></a>
       </div>
     </section>
   );

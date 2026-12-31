@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FiArrowUpRight, FiPlus } from 'react-icons/fi';
+import { FiArrowUpRight, FiChevronDown } from 'react-icons/fi';
 import blynk from '../TR.jpg';
 import esp32 from '../image copy.png';
 import matlab from '../image.png';
@@ -52,11 +52,14 @@ function Project({ project, number }) {
   const { title, tech, description, image, repo } = project;
   return (
     <article className="project" data-reveal="rise">
-      <button className="cover" aria-expanded={open} aria-controls={repo} onClick={() => setOpen(!open)}>
-        <img src={image} alt="" loading="lazy" />
-        <span className="tag">0{number} / {tech}</span>
-        <span className="project-title">{title}</span>
-        <span className="circle"><FiPlus /></span>
+      <button className="project-toggle" aria-expanded={open} aria-controls={repo} onClick={() => setOpen(!open)}>
+        <span className="cover">
+          <img src={image} alt="" loading="lazy" />
+          <span className="tag">{tech}</span>
+          <span className="project-title"><small>Project 0{number}</small>{title}</span>
+          <span className="details-label">{open ? 'Close' : 'Details'}</span>
+        </span>
+        <FiChevronDown className="expand" />
       </button>
       <div className="fold" id={repo} aria-hidden={!open}>
         <div>
@@ -75,7 +78,7 @@ export default function Projects() {
     <section id="projects" className="frame">
       <div data-reveal="rise">
         <div className="eyebrow">02 / Work</div>
-        <h2>Projects<span>.</span></h2>
+        <h2>Selected <span>projects</span></h2>
       </div>
       <div className="projects-grid">
         {projects.map((project, i) => <Project project={project} number={i + 1} key={project.repo} />)}

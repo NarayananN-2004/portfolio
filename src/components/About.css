@@ -5,13 +5,13 @@
   line-height: 1;
   background: var(--ink);
   color: var(--paper);
-  font: 400 clamp(30px, 3.8vw, 72px)/1.1 'Anton', Impact, sans-serif;
+  font: 400 clamp(30px, 3.8vw, 72px)/1.1 var(--serif);
   padding-block: .43em;
-  text-transform: uppercase;
+  letter-spacing: -.02em;
 }
 .marquee div { flex: none; display: flex; animation: marquee 30s linear infinite; }
 .marquee span { display: flex; align-items: center; white-space: nowrap; }
-.marquee span::after { content: '✳'; color: var(--accent); margin-inline: .92em; font: 1em/1 Arial, sans-serif; }
+.marquee span::after { content: '✳︎'; color: var(--accent); margin-inline: 1em; font: .67em/1 Arial, sans-serif; }
 .marquee:hover div { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-100%); } }
 .bio {
@@ -21,7 +21,10 @@
   padding-block: clamp(76px, 9vw, 165px);
   border-bottom: 1px solid var(--rule);
 }
-.bio > div > p { font-size: clamp(24px, 2.3vw, 42px); line-height: 1.25; letter-spacing: -.048em; text-wrap: pretty; }
+.collage { display: grid; align-items: center; }
+.collage img { display: block; width: 100%; }
+.bio h2 { font-size: clamp(50px, 6.5vw, 132px); margin-bottom: .3em; }
+.bio > div > p { font-size: clamp(19px, 1.55vw, 32px); line-height: 1.45; letter-spacing: -.035em; text-wrap: pretty; }
 .notes { margin-top: 2.6em; border-top: 1px solid var(--rule); }
 .note { border-bottom: 1px solid var(--rule); }
 .note button { display: flex; width: 100%; align-items: center; justify-content: space-between; font-size: clamp(19px, 1.5vw, 27px); letter-spacing: -.035em; padding: 1em 0; }
@@ -33,4 +36,5 @@
 .fold[aria-hidden="false"] { grid-template-rows: 1fr; opacity: 1; }
 @media (max-width: 760px) {
   .bio { grid-template-columns: 1fr; gap: 34px; }
+  .collage { width: min(84%, 375px); margin: auto; }
 }

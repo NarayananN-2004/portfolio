@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FiPlus } from 'react-icons/fi';
+import collage from '../art/portrait-collage.webp';
 import './About.css';
 
 const skills = ['React', 'Embedded Systems', 'IoT', 'Robotics', 'ESP32', 'Arduino', 'STM32'];
@@ -17,11 +18,12 @@ export default function About() {
         {[0, 1].map(n => <div key={n}>{skills.map(skill => <span key={skill}>{skill}</span>)}</div>)}
       </div>
       <div className="frame bio" data-reveal="rise">
-        <div>
-          <div className="eyebrow">01 / About</div>
-          <h2>About me<span>.</span></h2>
+        <div className="collage">
+          <img src={collage} alt="Narayanan in a collage of circuitry, code and landscapes" loading="lazy" />
         </div>
         <div>
+          <div className="eyebrow">01 / About</div>
+          <h2>Behind <span>the work</span></h2>
           <p>I’m Narayanan, an Electronics and Communication Engineering student. I build React interfaces, connected devices and robots.</p>
           <div className="notes">
             {details.map(([label, text], index) => (

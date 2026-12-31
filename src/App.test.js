@@ -3,10 +3,24 @@ import App from './App';
 
 test('navigation targets sections on the same page', () => {
   render(<App />);
-  expect(screen.getByRole('heading', { name: /creative portfolio/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /Narayanan N/i })).toBeInTheDocument();
   const links = within(screen.getByRole('navigation')).getAllByRole('link');
   expect(links.map(link => link.hash)).toEqual(['#home', '#about', '#projects', '#contact']);
   links.forEach(link => expect(document.querySelector(link.hash)).toBeInTheDocument());
+});
+
+test('switching portfolio covers leaves the other sections in place', () => {
+  render(<App />);
+  const home = screen.getByRole('region', { name: /creative portfolio/i });
+  const projects = document.getElementById('projects');
+  const next = screen.getByRole('button', { name: 'Next portfolio cover' });
+  fireEvent.click(next);
+  expect(home).toHaveClass('sky');
+  fireEvent.click(next);
+  expect(home).toHaveClass('ink');
+  fireEvent.click(next);
+  expect(home).toHaveClass('meadow');
+  expect(projects).toBeInTheDocument();
 });
 
 test('project cards expand to reveal their repository links', () => {

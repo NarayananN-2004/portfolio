@@ -1,4 +1,21 @@
 @font-face {
+  font-family: 'Instrument Serif';
+  src: url('./fonts/instrument.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  src: url('./fonts/instrument-italic.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-weight: 800;
+  src: url('./fonts/unbounded.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
   font-family: 'Anton';
   src: url('./fonts/anton.woff2') format('woff2');
   font-display: swap;
@@ -11,10 +28,11 @@
 }
 :root {
   --ink: #141413;
-  --paper: #f6f5f0;
+  --paper: #f7f8f5;
   --muted: #575752;
   --rule: #14141335;
-  --accent: #ff501a;
+  --accent: #bbe477;
+  --serif: 'Instrument Serif', 'Times New Roman', serif;
   --nav-height: clamp(74px, 6.2vw, 100px);
   --ease: cubic-bezier(.22, .79, .23, 1);
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
@@ -51,15 +69,12 @@ body::after {
 h1,h2,h3,p { margin: 0; }
 a, button { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
 button { border: 0; padding: 0; cursor: pointer; background: none; font: inherit; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 img, svg { display: block; }
 .frame { width: min(90%, 1680px); margin-inline: auto; }
-h2 {
-  font: 400 clamp(72px, 9vw, 160px)/1.03 'Anton', Impact, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: -.027em;
-}
-h2 span, .identity p span { color: var(--accent); }
+h2 { font: 400 clamp(68px, 8vw, 146px)/1.05 var(--serif); letter-spacing: -.043em; }
+h2 span { font-style: italic; }
 .eyebrow {
   font: 600 13px/1.3 var(--mono);
   text-transform: uppercase;
@@ -69,7 +84,7 @@ h2 span, .identity p span { color: var(--accent); }
   align-items: center;
   margin-bottom: 26px;
 }
-.eyebrow::before { content: ''; width: .72em; height: .72em; background: var(--accent); }
+.eyebrow::before { content: ''; width: .72em; height: .72em; border-radius: 50%; background: #83b73b; }
 .pill, .circle, .icon {
   display: inline-flex;
   align-items: center;

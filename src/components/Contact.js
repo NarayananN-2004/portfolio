@@ -1,6 +1,13 @@
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import { FiArrowUp, FiArrowUpRight } from 'react-icons/fi';
 import { Logo } from './navibar';
+import meadow from '../art/meadow.webp';
+import sunset from '../art/sunset.webp';
+import portrait from '../art/narayanan.webp';
+import chip from '../art/chip.webp';
+import sky from '../art/sky.webp';
+import bot from '../image copy.png';
+import workspace from './lap.jpeg';
 import './Contact.css';
 
 const profiles = [
@@ -27,9 +34,14 @@ export default function Contact() {
       <div className="frame">
         <div data-reveal="rise" className="connect">
           <div className="eyebrow">03 / Contact</div>
-          <h2>Let’s talk<span>.</span></h2>
+          <h2>Let’s <span>talk</span></h2>
           <p>Have a project in mind? Reach out on LinkedIn or follow my work on GitHub.</p>
           <SocialLinks />
+        </div>
+        <div className="filmstrip" aria-hidden="true" data-reveal="rise">
+          {[meadow, workspace, sunset, portrait, bot, sky, chip].map(image => (
+            <img src={image} key={image} alt="" loading="lazy" />
+          ))}
         </div>
         <footer>
           <Logo />

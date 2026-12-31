@@ -1,20 +1,24 @@
 .masthead {
-  position: sticky;
+  position: fixed;
+  width: 100%;
+  color: white;
   top: 0;
   z-index: 8;
-  background: var(--paper);
-  transition: background .4s;
+  transition: background-color .35s, color .35s;
 }
+.masthead.solid { background-color: color-mix(in srgb, var(--paper) 91%, transparent); color: var(--ink); backdrop-filter: blur(18px); box-shadow: 0 1px 0 #89898925; }
+.masthead:not(.solid) .pill { background: #ffffff12; color: white; border: 1px solid #ffffff99; backdrop-filter: blur(10px); }
+.masthead:not(.solid) .pill:hover { background: #fff; color: #121710; }
 .nav-content {
   height: var(--nav-height);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  border-bottom: 1px solid var(--rule);
 }
-.logo { width: clamp(58px, 4.8vw, 80px); display: block; }
+.logo { width: max-content; font: 400 46px/1 var(--serif); letter-spacing: -.12em; }
+.logo span { margin-left: .06em; color: var(--accent); }
 .nav-content nav { display: flex; align-items: center; gap: clamp(26px, 3.4vw, 60px); }
-.nav-content nav a { position: relative; text-transform: capitalize; font-size: 15px; font-weight: 600; padding: 12px 0; }
+.nav-content nav a { position: relative; text-transform: capitalize; font-size: 15px; font-weight: 500; padding: 12px 0; }
 .nav-content nav a::before {
   content: '';
   position: absolute;
@@ -36,7 +40,7 @@
 }
 @media (max-width: 720px) {
   .menu { display: inline-flex; margin-right: -7px; font-size: 23px; }
-  .logo { width: 51px; }
+  .logo { font-size: 39px; }
   .nav-content nav { display: none; }
   .nav-content nav.shown {
     position: absolute;
