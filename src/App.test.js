@@ -23,16 +23,23 @@ test('switching portfolio covers leaves the other sections in place', () => {
   expect(projects).toBeInTheDocument();
 });
 
-test('project cards expand to reveal their repository links', () => {
+test('project cards expand to reveal their live app or repository links', () => {
   render(<App />);
   const projects = screen.getAllByRole('article');
-  expect(projects).toHaveLength(7);
+  expect(projects).toHaveLength(8);
+  const parser = screen.getByRole('button', { name: /Resume AI Parser/i });
   projects.forEach(project => {
     const card = within(project);
     const button = card.getByRole('button');
     expect(button).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(button);
-    expect(card.getByRole('link').href).toMatch(/^https:\/\/github.com\/NarayananN-2004\//);
+    if (button === parser) {
+      expect(card.getByRole('link', { name: /View live app/i })).toHaveAttribute(
+        'href', 'https://aiparser-iota.vercel.app/'
+      );
+    } else {
+      expect(card.getByRole('link').href).toMatch(/^https:\/\/github.com\/NarayananN-2004\//);
+    }
     fireEvent.click(button);
     expect(card.queryByRole('link')).not.toBeInTheDocument();
   });

@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { FiArrowUpRight, FiChevronDown } from 'react-icons/fi';
+import resumeParser from '../art/resume-ai-parser.webp';
 import yatra from '../art/srinivasa-yatra.webp';
 import blynk from '../TR.jpg';
 import esp32 from '../image copy.png';
@@ -10,6 +11,15 @@ import dashboard from '../image copy 4.png';
 import './Projects.css';
 
 const projects = [
+  {
+    title: 'Resume AI Parser',
+    tech: 'Web App',
+    description: 'Compare a résumé with a job description to see which keywords overlap and how closely the candidate’s qualifications match the role.',
+    image: resumeParser,
+    url: 'https://aiparser-iota.vercel.app/',
+    linkLabel: 'View live app',
+    featured: true,
+  },
   {
     title: 'Srinivasa Yatra',
     tech: 'Web App',
@@ -58,10 +68,11 @@ const projects = [
 
 function Project({ project, number }) {
   const [open, setOpen] = useState(false);
-  const { title, tech, description, image, repo } = project;
+  const detailsId = useId();
+  const { title, tech, description, image, repo, linkLabel = 'View on GitHub' } = project;
   return (
     <article className={project.featured ? 'project featured' : 'project'} data-reveal="rise">
-      <button className="project-toggle" aria-expanded={open} aria-controls={repo} onClick={() => setOpen(!open)}>
+      <button className="project-toggle" aria-expanded={open} aria-controls={detailsId} onClick={() => setOpen(!open)}>
         <span className="cover">
           <img src={image} alt="" loading="lazy" />
           <span className="tag">{tech}</span>
@@ -70,11 +81,11 @@ function Project({ project, number }) {
         </span>
         <FiChevronDown className="expand" />
       </button>
-      <div className="fold" id={repo} aria-hidden={!open}>
+      <div className="fold" id={detailsId} aria-hidden={!open}>
         <div>
           <p>{description}</p>
           <a href={project.url ?? `https://github.com/NarayananN-2004/${repo}`} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>
-            <span className="roll" data-label="View on GitHub">View on GitHub</span> <FiArrowUpRight />
+            <span className="roll" data-label={linkLabel}>{linkLabel}</span> <FiArrowUpRight />
           </a>
         </div>
       </div>
@@ -90,7 +101,7 @@ export default function Projects() {
         <h2>Selected <span>projects</span></h2>
       </div>
       <div className="projects-grid">
-        {projects.map((project, i) => <Project project={project} number={i + 1} key={project.repo} />)}
+        {projects.map((project, i) => <Project project={project} number={i + 1} key={project.url ?? project.repo} />)}
       </div>
     </section>
   );
