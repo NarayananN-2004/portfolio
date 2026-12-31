@@ -66,7 +66,7 @@ export default function Hero() {
         ))}
       </div>
       <div className="hero-type">
-        <div className="edition">Portfolio {new Date().getFullYear()}</div>
+        <div className="edition">Portfolio 2027</div>
         <h1 key={cover.style} aria-label="Narayanan N">
           <span className="wordmark" aria-hidden="true">
             {'Narayanan N'.split('').map((letter, i) => <span key={i} style={{ '--index': i }}>{letter}</span>)}

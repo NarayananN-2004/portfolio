@@ -45,7 +45,7 @@ export default function Contact() {
         </div>
         <footer>
           <Logo />
-          <span>© {new Date().getFullYear()} Narayanan N</span>
+          <span>© 2027 Narayanan N</span>
           <a className="direction" href="#home">Back to top <span className="circle"><FiArrowUp /></span></a>
         </footer>
       </div>
