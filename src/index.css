@@ -32,8 +32,9 @@
   --muted: #575752;
   --rule: #14141335;
   --accent: #bbe477;
-  --scroll-thumb: #547446;
-  --scroll-hover: #304e28;
+  --scroll-track: #48684a14;
+  --scroll-thumb: #386544bf;
+  --scroll-hover: #285b38e0;
   --serif: 'Instrument Serif', 'Times New Roman', serif;
   --nav-height: clamp(74px, 6.2vw, 100px);
   --ease: cubic-bezier(.22, .79, .23, 1);
@@ -46,24 +47,40 @@
   --paper: #191918;
   --muted: #c2c1bb;
   --rule: #f6f5ef42;
-  --scroll-thumb: var(--accent);
-  --scroll-hover: #d6ff87;
+  --scroll-track: #d9ffbe12;
+  --scroll-thumb: #bbe477a6;
+  --scroll-hover: #d6ff87d9;
   color-scheme: dark;
 }
 @media (forced-colors: none) {
-  :root::-webkit-scrollbar { width: 12px; height: 12px; }
-  :root::-webkit-scrollbar-track { background: var(--paper); }
-  :root::-webkit-scrollbar-thumb {
-    background: var(--scroll-thumb);
-    border: 3px solid var(--paper);
+  :root::-webkit-scrollbar { width: 14px; height: 14px; }
+  :root::-webkit-scrollbar-track {
+    background: var(--scroll-track);
     border-radius: 999px;
+    box-shadow: inset 1px 0 3px #05150818, inset -1px 0 1px #ffffff38;
   }
-  :root::-webkit-scrollbar-thumb:hover { background: var(--scroll-hover); border-width: 2px; }
-  :root::-webkit-scrollbar-thumb:active { background: var(--ink); }
+  :root::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-color: var(--scroll-thumb);
+    background-image:
+      radial-gradient(ellipse 70% 14px at 42% 4px, #ffffffcd, transparent),
+      linear-gradient(100deg, #ffffff68, transparent 36%, #07291420 65%, #ffffff52);
+    background-clip: padding-box;
+    box-shadow: inset 1px 1px 1px #ffffffb3, inset -1px -1px 1px #10271555;
+  }
+  :root::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scroll-hover);
+    border-width: 1px;
+  }
+  :root::-webkit-scrollbar-thumb:active {
+    background-color: var(--scroll-hover);
+    box-shadow: inset 1px 2px 3px #10271555, inset -1px -1px 1px #ffffff99;
+  }
   @supports not selector(::-webkit-scrollbar) {
     :root {
       scrollbar-width: thin;
-      scrollbar-color: var(--scroll-thumb) var(--paper);
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
     }
   }
 }
