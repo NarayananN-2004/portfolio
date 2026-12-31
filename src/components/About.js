@@ -1,47 +1,44 @@
-import React from 'react';
-import './About.css'; // ← add this at the top of About.js
-const About = () => {
+import { useState } from 'react';
+import { FiPlus } from 'react-icons/fi';
+import './About.css';
+
+const skills = ['React', 'Embedded Systems', 'IoT', 'Robotics', 'ESP32', 'Arduino', 'STM32'];
+const details = [
+  ['Skills', 'I build responsive web apps in React, connect them to APIs and manage interface state. On the hardware side, I work with ESP32, Arduino Uno and STM32 microcontrollers.'],
+  ['Internship at NIT Trichy', 'At the National Institute of Technology Tiruchirappalli, I worked on real-time sensor monitoring and control. My projects included an AWS dashboard and encrypting images and sensor readings on ESP32 boards.'],
+  ['Robotics experience', 'Through my robotics club and student projects, I’ve built a voice-controlled car, a desktop entertainment bot and a connected gas detector for deep wells.'],
+];
+
+export default function About() {
+  const [expanded, setExpanded] = useState(0);
   return (
-    <>
-      <div className="about-header">
-
-        <div className="about">
-          <h1>About Me</h1>
-          <h2>An Electronics and Communication Engineering student with hands-on experience in React web development, IoT, robotics, and embedded systems. Skilled in building responsive web applications as well as working with microcontrollers like ESP32, Arduino, and STM32 — bringing together software development and hardware integration skills.</h2>
+    <section id="about">
+      <div className="marquee" aria-hidden="true">
+        {[0, 1].map(n => <div key={n}>{skills.map(skill => <span key={skill}>{skill}</span>)}</div>)}
+      </div>
+      <div className="frame bio" data-reveal="rise">
+        <div>
+          <div className="eyebrow">01 / About</div>
+          <h2>About me<span>.</span></h2>
         </div>
-
-        <div className="skills">
-          <h1>Skills</h1>
-          <ul>
-            <li>
-              <button type="button" className="react">React Web Development</button>
-            </li>
-            <li>
-              <button type="button" className="iot">IoT (Internet of Things)</button>
-            </li>
-            <li>
-              <button type="button" className="robotics">Robotics</button>
-            </li>
-            <li>
-              <button type="button" className="embedded">Embedded Systems</button>
-            </li>
-            <li>
-              <button type="button" className="microcontrollers">Microcontrollers (ESP32, Arduino, STM32)</button>
-            </li>
-          </ul>
-        </div>
-        <div className="Internships">
-          <h1>Internships</h1>
-          <h2>I have completed internship at NIT TRICHY, where I gained practical experience in software development and hardware integration. During these internship, I worked on projects that involved developing IoT solutions that integrated sensors and microcontrollers for real-time data monitoring and control.</h2>
-        </div>
-        <div className="experience">
-          <h1>Experience</h1>
-          <h2>As a student, I have completed various projects that demonstrate my skills in both software and hardware domains. I have built responsive web applications using React,& learning to integrating APIs and managing state effectively. In the realm of IoT and embedded systems, I have developed projects that involve sensor data collection, real-time monitoring, and control using microcontrollers like ESP32 and Arduino uno. My experience also extends to robotics club</h2>
+        <div>
+          <p>I’m Narayanan, an Electronics and Communication Engineering student. I build React interfaces, connected devices and robots.</p>
+          <div className="notes">
+            {details.map(([label, text], index) => (
+              <div className="note" key={label}>
+                <h3>
+                  <button aria-expanded={expanded === index} aria-controls={`note-${index}`} onClick={() => setExpanded(expanded === index ? -1 : index)}>
+                    {label}<FiPlus />
+                  </button>
+                </h3>
+                <div id={`note-${index}`} className="fold" aria-hidden={expanded !== index}>
+                  <div><p>{text}</p></div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-    </>
-
+    </section>
   );
-};
-
-export default About;
+}

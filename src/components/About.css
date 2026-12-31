@@ -1,129 +1,36 @@
-.about-header {
+.marquee {
   display: flex;
-  flex-direction: column;
-  gap: 30px;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 50px 20px;
+  align-items: center;
+  overflow: hidden;
+  line-height: 1;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 clamp(30px, 3.8vw, 72px)/1.1 'Anton', Impact, sans-serif;
+  padding-block: .43em;
+  text-transform: uppercase;
 }
-
-.about,
-.skills,
-.Internships,
-.experience {
-  background: rgba(128, 128, 128, 0.08);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(128, 128, 128, 0.2);
-  border-radius: 20px;
-  padding: 40px;
-  color: inherit;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, background 0.4s ease;
-  box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.05);
+.marquee div { flex: none; display: flex; animation: marquee 30s linear infinite; }
+.marquee span { display: flex; align-items: center; white-space: nowrap; }
+.marquee span::after { content: '✳'; color: var(--accent); margin-inline: .92em; font: 1em/1 Arial, sans-serif; }
+.marquee:hover div { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+.bio {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 6vw;
+  padding-block: clamp(76px, 9vw, 165px);
+  border-bottom: 1px solid var(--rule);
 }
-
-.about:hover,
-.skills:hover,
-.Internships:hover,
-.experience:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 35px 0 rgba(0, 0, 0, 0.1);
-  background: rgba(128, 128, 128, 0.12);
-}
-
-.about {
-  border-left: 5px solid #ff6b6b;
-}
-
-.skills {
-  border-left: 5px solid #feca57;
-}
-
-.Internships {
-  border-left: 5px solid #1dd1a1;
-}
-
-.experience {
-  border-left: 5px solid #54a0ff;
-}
-
-.about h1,
-.skills h1,
-.Internships h1,
-.experience h1 {
-  font-size: 2.5em;
-  margin-top: 0;
-  margin-bottom: 15px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  background: linear-gradient(90deg, #999, currentColor);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.about h2,
-.Internships h2,
-.experience h2 {
-  font-size: 1.15em;
-  line-height: 1.7;
-  font-weight: 400;
-  margin: 0;
-  opacity: 0.9;
-}
-
-.skills ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.skills button {
-  padding: 12px 24px;
-  font-size: 0.95em;
-  font-weight: 600;
-  border: none;
-  border-radius: 30px;
-  cursor: pointer;
-  background: linear-gradient(135deg, #61dafb 0%, #21a1f1 100%);
-  color: white;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(33, 161, 241, 0.3);
-}
-
-.skills button:hover {
-  transform: scale(1.05) translateY(-2px);
-  box-shadow: 0 8px 25px rgba(33, 161, 241, 0.5);
-  background: linear-gradient(135deg, #38c8ff 0%, #158fdd 100%);
-}
-
-@media (max-width: 768px) {
-  .about-header {
-    padding: 30px 15px;
-    gap: 20px;
-  }
-
-  .about,
-  .skills,
-  .Internships,
-  .experience {
-    padding: 25px;
-    border-radius: 16px;
-  }
-
-  .about h1,
-  .skills h1,
-  .Internships h1,
-  .experience h1 {
-    font-size: 2em;
-  }
-
-  .about h2,
-  .Internships h2,
-  .experience h2 {
-    font-size: 1.05em;
-  }
+.bio > div > p { font-size: clamp(24px, 2.3vw, 42px); line-height: 1.25; letter-spacing: -.048em; text-wrap: pretty; }
+.notes { margin-top: 2.6em; border-top: 1px solid var(--rule); }
+.note { border-bottom: 1px solid var(--rule); }
+.note button { display: flex; width: 100%; align-items: center; justify-content: space-between; font-size: clamp(19px, 1.5vw, 27px); letter-spacing: -.035em; padding: 1em 0; }
+.note button svg { transition: transform .42s var(--ease); }
+.note button[aria-expanded="true"] svg { transform: rotate(45deg); color: var(--accent); }
+.note p { line-height: 1.7; color: var(--muted); padding-bottom: 1.6em; max-width: 62ch; }
+.fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .45s var(--ease), opacity .4s; }
+.fold > div { overflow: hidden; }
+.fold[aria-hidden="false"] { grid-template-rows: 1fr; opacity: 1; }
+@media (max-width: 760px) {
+  .bio { grid-template-columns: 1fr; gap: 34px; }
 }

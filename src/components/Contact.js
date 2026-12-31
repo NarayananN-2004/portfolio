@@ -1,31 +1,42 @@
-import {
-  FaLinkedin, FaGithub
-} from 'react-icons/fa';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
+import { FiArrowUp, FiArrowUpRight } from 'react-icons/fi';
+import { Logo } from './navibar';
+import './Contact.css';
 
-import './Contact.css'; // ← add this at the top of Contact.js
-function SocialLinks() {
+const profiles = [
+  { name: 'GitHub', url: 'https://github.com/NarayananN-2004', Icon: FaGithub },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/narayanan-n-09a807374', Icon: FaLinkedinIn },
+];
+
+export function SocialLinks({ compact = false }) {
   return (
-    <div className="social-icons">
-      <a href="https://www.linkedin.com/in/narayanan-n-09a807374?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noreferrer">
-        <FaLinkedin size={40} />
-      </a>
-      <a href="https://github.com/NarayananN-2004" target="_blank" rel="noreferrer">
-        <FaGithub size={40} />
-      </a>
+    <div className="socials">
+      {profiles.map(({ name, url, Icon }) => (
+        <a key={url} className={compact ? 'circle' : 'social-link'} aria-label={name} href={url} target="_blank" rel="noreferrer">
+          <Icon />
+          {!compact && <><span className="roll" data-label={name}>{name}</span> <FiArrowUpRight /></>}
+        </a>
+      ))}
     </div>
   );
 }
 
-const Contact = () => {
+export default function Contact() {
   return (
-    <div className="contact">
-      <h1>Contact Me</h1>
-      <h1>for any project</h1>
-      <SocialLinks />
-
-
-    </div>
+    <section id="contact">
+      <div className="frame">
+        <div data-reveal="rise" className="connect">
+          <div className="eyebrow">03 / Contact</div>
+          <h2>Let’s talk<span>.</span></h2>
+          <p>Have a project in mind? Reach out on LinkedIn or follow my work on GitHub.</p>
+          <SocialLinks />
+        </div>
+        <footer>
+          <Logo />
+          <span>© {new Date().getFullYear()} Narayanan N</span>
+          <a className="direction" href="#home">Back to top <span className="circle"><FiArrowUp /></span></a>
+        </footer>
+      </div>
+    </section>
   );
-};
-
-export default Contact;
+}

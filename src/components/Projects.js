@@ -1,78 +1,85 @@
-import "./Projects.css";
-import blynk from "../TR.jpg";
-import esp32 from "../image copy.png";
-import matlab from "../image.png";
-import aes_1 from "../image copy 2.png"
-import aes_2 from "../image copy 3.png"
-import aws_ from "../image copy 4.png"
+import { useState } from 'react';
+import { FiArrowUpRight, FiPlus } from 'react-icons/fi';
+import blynk from '../TR.jpg';
+import esp32 from '../image copy.png';
+import matlab from '../image.png';
+import camera from '../image copy 2.png';
+import sensors from '../image copy 3.png';
+import dashboard from '../image copy 4.png';
+import './Projects.css';
 
 const projects = [
   {
-    id: 1,
-    title: "DEEPWELL HAZARDOUS GAS DETECTOR USING IOT",
-    description: "This project proposes an IoT-based deep well hazardous gas detection system for real-time monitoring and early warning.",
-    img: blynk,
-    links: "https://github.com/NarayananN-2004/DEEP_WELL_HAZARD_GAS_DETECTION/tree/main"
+    title: 'Deep well gas detector',
+    tech: 'IoT',
+    description: 'A connected gas detector that monitors deep wells in real time and gives an early warning when hazardous gases are detected.',
+    image: blynk, repo: 'DEEP_WELL_HAZARD_GAS_DETECTION',
   },
   {
-    id: 2,
-    title: "ESP32 entertainment Bot",
-    description: "this is a desktop bot used for enterainment purpose with amazing features!",
-    img: esp32,
-    links: "https://github.com/NarayananN-2004/ESP32_Entertainment_BOT"
+    title: 'Entertainment bot',
+    tech: 'ESP32',
+    description: 'A miniature desktop companion powered by an ESP32. A small display brings the bot to life with animated expressions.',
+    image: esp32, repo: 'ESP32_Entertainment_BOT',
   },
   {
-    id: 3,
-    title: "MATLAB VOICE CONTROLLED BOT",
-    description: "THIS CAR IS CONTROLLED USING THE VOICE COMMANDS THROUGH MATLAB!",
-    img: matlab,
-    links: "https://github.com/NarayananN-2004/MATLAB_CAR"
+    title: 'Voice-controlled car',
+    tech: 'MATLAB',
+    description: 'A robotic car that responds to spoken directions. MATLAB processes voice commands to control the car’s movement.',
+    image: matlab, repo: 'MATLAB_CAR',
   },
   {
-    id: 4,
-    title: "AES ENCRYPTION USING ESP32 CAM ",
-    description: "This project is about capturing images using esp32 cam module and encrypting them using AES algorithm. NIT TRICHY",
-    img: aes_1,
-    links: "https://github.com/NarayananN-2004/AES"
+    title: 'Camera encryption',
+    tech: 'ESP32-CAM',
+    description: 'An image capture system built at NIT Trichy that encrypts photographs from an ESP32-CAM module using AES.',
+    image: camera, repo: 'AES',
   },
   {
-    id: 5,
-    title: "SENSORS DATA ENCRYPTION AND DECRYPTION USING ESP32 WROOM",
-    description: "This project is about capturing sensor readings using esp32 and encrypting & decrypting . NIT TRICHY",
-    img: aes_2,
-    links: "https://github.com/NarayananN-2004/ESP32_encrypt"
+    title: 'Sensor data encryption',
+    tech: 'ESP32-WROOM',
+    description: 'A prototype built at NIT Trichy to collect sensor readings and demonstrate encryption and decryption on the ESP32-WROOM.',
+    image: sensors, repo: 'ESP32_encrypt',
   },
   {
-    id: 6,
-    title: "AWS DASHBOARD FOR MONITORING USING ESP32 ",
-    description: "This project is about capturing sensor readings using esp32 and displaying them on aws dashboard. NIT TRICHY",
-    img: aws_,
-    links: "https://github.com/NarayananN-2004/AWS_Sensor"
-  }
-
+    title: 'AWS sensor dashboard',
+    tech: 'AWS / ESP32',
+    description: 'A monitoring dashboard developed at NIT Trichy that displays sensor data collected with an ESP32 on AWS.',
+    image: dashboard, repo: 'AWS_Sensor',
+  },
 ];
 
-const Projects = () => {
+function Project({ project, number }) {
+  const [open, setOpen] = useState(false);
+  const { title, tech, description, image, repo } = project;
   return (
-    <div id="main">
-      <h1 id="header">My Projects</h1>
-      <ul>
-
-        {projects.map((project) => (
-          <li key={project.id}>
-            <div className="card">
-              <img src={project.img} className="card-img-top" alt={project.title} />
-              <div className="card-body">
-                <h5 className="card-title">{project.title.toUpperCase()}</h5>
-                <p className="card-text">{project.description.toLowerCase()}</p>
-                <a href={project.links} className="btn btn-primary">Project Link</a>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <article className="project" data-reveal="rise">
+      <button className="cover" aria-expanded={open} aria-controls={repo} onClick={() => setOpen(!open)}>
+        <img src={image} alt="" loading="lazy" />
+        <span className="tag">0{number} / {tech}</span>
+        <span className="project-title">{title}</span>
+        <span className="circle"><FiPlus /></span>
+      </button>
+      <div className="fold" id={repo} aria-hidden={!open}>
+        <div>
+          <p>{description}</p>
+          <a href={`https://github.com/NarayananN-2004/${repo}`} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>
+            <span className="roll" data-label="View on GitHub">View on GitHub</span> <FiArrowUpRight />
+          </a>
+        </div>
+      </div>
+    </article>
   );
-};
+}
 
-export default Projects;
+export default function Projects() {
+  return (
+    <section id="projects" className="frame">
+      <div data-reveal="rise">
+        <div className="eyebrow">02 / Work</div>
+        <h2>Projects<span>.</span></h2>
+      </div>
+      <div className="projects-grid">
+        {projects.map((project, i) => <Project project={project} number={i + 1} key={project.repo} />)}
+      </div>
+    </section>
+  );
+}
