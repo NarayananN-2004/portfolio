@@ -26,7 +26,7 @@ test('switching portfolio covers leaves the other sections in place', () => {
 test('project cards expand to reveal their repository links', () => {
   render(<App />);
   const projects = screen.getAllByRole('article');
-  expect(projects).toHaveLength(6);
+  expect(projects).toHaveLength(7);
   projects.forEach(project => {
     const card = within(project);
     const button = card.getByRole('button');
@@ -36,4 +36,8 @@ test('project cards expand to reveal their repository links', () => {
     fireEvent.click(button);
     expect(card.queryByRole('link')).not.toBeInTheDocument();
   });
+  fireEvent.click(screen.getByRole('button', { name: /Srinivasa Yatra/i }));
+  expect(screen.getByRole('link', { name: /View on GitHub/i })).toHaveAttribute(
+    'href', 'https://github.com/NarayananN-2004/SRINIVASA-YATRA/tree/main'
+  );
 });

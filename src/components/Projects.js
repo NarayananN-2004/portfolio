@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FiArrowUpRight, FiChevronDown } from 'react-icons/fi';
+import yatra from '../art/srinivasa-yatra.webp';
 import blynk from '../TR.jpg';
 import esp32 from '../image copy.png';
 import matlab from '../image.png';
@@ -9,6 +10,14 @@ import dashboard from '../image copy 4.png';
 import './Projects.css';
 
 const projects = [
+  {
+    title: 'Srinivasa Yatra',
+    tech: 'Web App',
+    description: 'A pilgrimage planning website for exploring destinations like Kedarnath, browsing tours and checking the 2027 Yatra schedule.',
+    image: yatra, repo: 'SRINIVASA-YATRA',
+    url: 'https://github.com/NarayananN-2004/SRINIVASA-YATRA/tree/main',
+    featured: true,
+  },
   {
     title: 'Deep well gas detector',
     tech: 'IoT',
@@ -51,7 +60,7 @@ function Project({ project, number }) {
   const [open, setOpen] = useState(false);
   const { title, tech, description, image, repo } = project;
   return (
-    <article className="project" data-reveal="rise">
+    <article className={project.featured ? 'project featured' : 'project'} data-reveal="rise">
       <button className="project-toggle" aria-expanded={open} aria-controls={repo} onClick={() => setOpen(!open)}>
         <span className="cover">
           <img src={image} alt="" loading="lazy" />
@@ -64,7 +73,7 @@ function Project({ project, number }) {
       <div className="fold" id={repo} aria-hidden={!open}>
         <div>
           <p>{description}</p>
-          <a href={`https://github.com/NarayananN-2004/${repo}`} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>
+          <a href={project.url ?? `https://github.com/NarayananN-2004/${repo}`} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>
             <span className="roll" data-label="View on GitHub">View on GitHub</span> <FiArrowUpRight />
           </a>
         </div>
