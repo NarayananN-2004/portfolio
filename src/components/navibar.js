@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { FiArrowUpRight, FiMoon, FiSun, FiMenu, FiX } from 'react-icons/fi';
-import resumePdf from '../227004067_NARAYANAN.N.pdf';
+import resumePdf from '../resume-2027.pdf';
 import './navibar.css';
 
 const sections = ['home', 'about', 'skills', 'projects', 'contact'];
@@ -57,7 +57,7 @@ export default function Navibar() {
           <button className="icon" aria-label={dark ? 'Use light theme' : 'Use dark theme'} onClick={() => setDark(!dark)}>
             {dark ? <FiSun /> : <FiMoon />}
           </button>
-          <a className="pill" href={resumePdf} download="Narayanan-N-Resume.pdf">
+          <a className="pill" href={resumePdf} download="Narayanan-N-Resume-2027.pdf">
             <span className="roll" data-label="Resume">Resume</span> <FiArrowUpRight />
           </a>
           <button className="icon menu" aria-label="Toggle navigation" aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>
