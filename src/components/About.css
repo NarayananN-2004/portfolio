@@ -11,39 +11,28 @@
   left: 3%;
   width: min(10vw, 162px);
   container-type: inline-size;
-  transform-origin: top center;
-  transform: rotate(5deg);
   z-index: 1;
+  pointer-events: none;
 }
-.bio.in-view .lanyard {
-  animation: badge-drop 1.9s .12s ease-in-out backwards, badge-sway 3.6s 2.02s ease-in-out infinite alternate;
-}
-@keyframes badge-drop {
-  0% { transform: translateY(-45%) rotate(32deg); opacity: 0; }
-  34% { transform: rotate(-13deg); opacity: 1; }
-  62% { transform: rotate(11deg); }
-  83% { transform: rotate(1deg); }
-  100% { transform: rotate(5deg); }
-}
-@keyframes badge-sway { from { transform: rotate(5deg); } to { transform: rotate(-2deg); } }
-.bio.in-view .lanyard:is(:hover, :focus-within) { animation-play-state: paused; }
 .badge-strap {
-  margin: 0 auto 16cqw;
-  width: 12cqw;
-  height: 83cqw;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(90deg, #57819a, #a1c9db 18%, #87b5cc 80%, #54788c);
-  color: #163450;
+  width: 100%;
+  overflow: visible;
+  fill: #163450;
   font: 800 7cqw 'DM Sans', sans-serif;
-  writing-mode: vertical-rl;
 }
-.badge-strap::after {
+.badge-holder {
+  position: absolute;
+  inset: 0 0 auto;
+  padding-top: 16cqw;
+  transform-origin: top center;
+  transform: translateY(80cqw);
+}
+.badge-holder::after {
   content: '';
   position: absolute;
   box-sizing: border-box;
   left: 47%;
-  top: 79cqw;
+  top: -4cqw;
   width: 6cqw;
   height: 27cqw;
   border: 1.8cqw solid #83929a;
@@ -51,7 +40,12 @@
   box-shadow: inset 1px 0 white, 1px 1px 2px #1115;
   z-index: 2;
 }
+.about-badge:active { cursor: grabbing; }
 .about-badge {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
   display: block;
   width: 100%;
   aspect-ratio: 5 / 7;
@@ -92,8 +86,10 @@
 .fold[aria-hidden="false"] { grid-template-rows: 1fr; opacity: 1; }
 @media (max-width: 760px) {
   .lanyard { width: min(22vw, 108px); left: 9%; }
-  .badge-strap { height: 62cqw; }
-  .badge-strap::after { top: 58cqw; }
   .bio { grid-template-columns: 1fr; gap: 34px; }
   .collage { width: min(84%, 375px); margin: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-badge { touch-action: auto; cursor: pointer; }
 }

@@ -3,6 +3,7 @@ import { FiPlus } from 'react-icons/fi';
 import { SkillsMarquee } from './Skills';
 import collage from '../art/portrait-collage.webp';
 import portrait from '../art/narayanan.webp';
+import useLanyard from './useLanyard';
 import './About.css';
 
 const details = [
@@ -13,19 +14,28 @@ const details = [
 
 function Badge() {
   const [flipped, setFlipped] = useState(false);
+  const { root, dragged } = useLanyard();
   return (
-    <div className="lanyard">
-      <div className="badge-strap" aria-hidden="true">NN</div>
-      <button className="about-badge" aria-label="Flip Narayanan's ID badge"
-        aria-pressed={flipped} onClick={() => setFlipped(!flipped)}>
-        <span className="badge-face" aria-hidden={flipped}>
-          <img src={portrait} alt="" />
-          <strong>Narayanan<br /><span>N.</span></strong>
-          <span className="badge-code" />
-          <small>2027</small>
-        </span>
-        <span className="badge-face badge-back" aria-hidden={!flipped}>Web<br />Developer</span>
-      </button>
+    <div className="lanyard" ref={root}>
+      <svg className="badge-strap" stroke="#517992" strokeWidth="11" viewBox="-50 0 100 80" aria-hidden="true">
+        <path id="strap-line" d="M0 0V80" fill="none" stroke="inherit" strokeWidth="inherit" strokeLinejoin="round" />
+        <use href="#strap-line" stroke="#93bfd5" strokeWidth="9" />
+        <text stroke="none" dy="2.5"><textPath href="#strap-line" startOffset="38%">NN</textPath></text>
+      </svg>
+      <div className="badge-holder">
+        <button className="about-badge" aria-label="Flip Narayanan's ID badge"
+          aria-pressed={flipped} onClick={event => {
+            if (!event.detail || !dragged.current) setFlipped(!flipped);
+          }}>
+          <span className="badge-face" aria-hidden={flipped}>
+            <img draggable="false" src={portrait} alt="" />
+            <strong>Narayanan<br /><span>N.</span></strong>
+            <span className="badge-code" />
+            <small>2027</small>
+          </span>
+          <span className="badge-face badge-back" aria-hidden={!flipped}>Web<br />Developer</span>
+        </button>
+      </div>
     </div>
   );
 }
