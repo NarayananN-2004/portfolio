@@ -42,8 +42,9 @@ test('scrolling the folder brings each skill forward and reverses on scroll up',
 test('project cards expand to reveal their live app or repository links', () => {
   render(<App />);
   const projects = screen.getAllByRole('article');
-  expect(projects).toHaveLength(8);
+  expect(projects).toHaveLength(9);
   const parser = screen.getByRole('button', { name: /Resume AI Parser/i });
+  const extension = screen.getByRole('button', { name: /YOUTUBE-RAG Extension/i });
   projects.forEach(project => {
     const card = within(project);
     const button = card.getByRole('button');
@@ -52,6 +53,10 @@ test('project cards expand to reveal their live app or repository links', () => 
     if (button === parser) {
       expect(card.getByRole('link', { name: /View live app/i })).toHaveAttribute(
         'href', 'https://aiparser-iota.vercel.app/'
+      );
+    } else if (button === extension) {
+      expect(card.getByRole('link', { name: /View on GitHub/i })).toHaveAttribute(
+        'href', 'https://github.com/NarayananN-2004/Youtube-rag-extension'
       );
     } else {
       expect(card.getByRole('link').href).toMatch(/^https:\/\/github.com\/NarayananN-2004\//);

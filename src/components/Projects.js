@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { FiArrowUpRight, FiChevronDown } from 'react-icons/fi';
+import youtubeRag from '../art/youtube-rag.webp';
 import resumeParser from '../art/resume-ai-parser.webp';
 import yatra from '../art/srinivasa-yatra.webp';
 import blynk from '../TR.jpg';
@@ -11,6 +12,15 @@ import dashboard from '../image copy 4.png';
 import './Projects.css';
 
 const projects = [
+  {
+    title: 'YOUTUBE-RAG Extension',
+    tech: 'Browser Extension',
+    description: 'Read a summary of a YouTube video and ask questions about its content in a side panel while you watch.',
+    image: youtubeRag,
+    imagePosition: 'right center',
+    repo: 'Youtube-rag-extension',
+    featured: true,
+  },
   {
     title: 'Resume AI Parser',
     tech: 'Web App',
@@ -74,7 +84,7 @@ function Project({ project, number }) {
     <article className={project.featured ? 'project featured' : 'project'} data-reveal="rise">
       <button className="project-toggle" aria-expanded={open} aria-controls={detailsId} onClick={() => setOpen(!open)}>
         <span className="cover">
-          <img src={image} alt="" loading="lazy" />
+          <img src={image} alt="" loading="lazy" style={{ objectPosition: project.imagePosition }} />
           <span className="tag">{tech}</span>
           <span className="project-title"><small>Project 0{number}</small>{title}</span>
           <span className="details-label">{open ? 'Close' : 'Details'}</span>
