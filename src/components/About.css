@@ -1,129 +1,95 @@
-.about-header {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 50px 20px;
+.bio {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 6vw;
+  padding-block: clamp(76px, 9vw, 165px);
+}
+.lanyard {
+  position: absolute;
+  top: 0;
+  left: 3%;
+  width: min(10vw, 162px);
+  container-type: inline-size;
+  z-index: 1;
+  pointer-events: none;
+}
+.badge-strap {
+  width: 100%;
+  overflow: visible;
+  fill: #163450;
+  font: 800 7cqw 'DM Sans', sans-serif;
+}
+.badge-holder {
+  position: absolute;
+  inset: 0 0 auto;
+  padding-top: 16cqw;
+  transform-origin: top center;
+  transform: translateY(80cqw);
+}
+.badge-holder::after {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  left: 47%;
+  top: -4cqw;
+  width: 6cqw;
+  height: 27cqw;
+  border: 1.8cqw solid #83929a;
+  border-radius: 8cqw;
+  box-shadow: inset 1px 0 white, 1px 1px 2px #1115;
+  z-index: 2;
+}
+.about-badge:active { cursor: grabbing; }
+.about-badge {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  transform-style: preserve-3d;
+  transform: perspective(500px) rotateY(0);
+  transition: transform .8s var(--ease);
+}
+.about-badge[aria-pressed="true"] { transform: perspective(500px) rotateY(180deg); }
+.badge-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 5cqw;
+  background: linear-gradient(140deg, #bbdcea, #78a4bb 52%, #abcbd6 72%, #668da6);
+  box-shadow: inset 0 1px 2px #fff9, 0 6px 18px #0e213330;
+  color: #091923;
+  text-align: left;
+  text-transform: uppercase;
+}
+.badge-face img { position: absolute; width: 66%; height: 56%; top: 26%; left: 17%; object-fit: cover; }
+.badge-face strong { position: absolute; left: 6%; top: 12%; font-size: 13cqw; line-height: .95; letter-spacing: -.07em; font-weight: 900; }
+.badge-face strong span { color: white; }
+.badge-code { position: absolute; left: 6%; bottom: 5%; width: 45%; height: 9%; background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 2px, currentColor 2px 5px, transparent 5px 7px); }
+.badge-face small { position: absolute; right: 6%; bottom: 6%; font: bold 7cqw var(--mono); }
+.badge-back { transform: rotateY(180deg); background: #213958; color: #ccedff; display: grid; place-content: center; font: 400 19cqw/1 Anton, sans-serif; }
+.collage { display: grid; align-items: center; }
+.collage img { display: block; width: 100%; }
+.bio h2 { font-size: clamp(50px, 6.5vw, 132px); margin-bottom: .3em; }
+.bio > div > p { font-size: clamp(19px, 1.55vw, 32px); line-height: 1.45; letter-spacing: -.035em; text-wrap: pretty; }
+.notes { margin-top: 2.6em; border-top: 1px solid var(--rule); }
+.note { border-bottom: 1px solid var(--rule); }
+.note button { display: flex; width: 100%; align-items: center; justify-content: space-between; font-size: clamp(19px, 1.5vw, 27px); letter-spacing: -.035em; padding: 1em 0; }
+.note button svg { transition: transform .42s var(--ease); }
+.note button[aria-expanded="true"] svg { transform: rotate(45deg); color: var(--accent); }
+.note p { line-height: 1.7; color: var(--muted); padding-bottom: 1.6em; max-width: 62ch; }
+.fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .45s var(--ease), opacity .4s; }
+.fold > div { overflow: hidden; }
+.fold[aria-hidden="false"] { grid-template-rows: 1fr; opacity: 1; }
+@media (max-width: 760px) {
+  .lanyard { width: min(22vw, 108px); left: 9%; }
+  .bio { grid-template-columns: 1fr; gap: 34px; }
+  .collage { width: min(84%, 375px); margin: auto; }
 }
 
-.about,
-.skills,
-.Internships,
-.experience {
-  background: rgba(128, 128, 128, 0.08);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(128, 128, 128, 0.2);
-  border-radius: 20px;
-  padding: 40px;
-  color: inherit;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, background 0.4s ease;
-  box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.05);
-}
-
-.about:hover,
-.skills:hover,
-.Internships:hover,
-.experience:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 35px 0 rgba(0, 0, 0, 0.1);
-  background: rgba(128, 128, 128, 0.12);
-}
-
-.about {
-  border-left: 5px solid #ff6b6b;
-}
-
-.skills {
-  border-left: 5px solid #feca57;
-}
-
-.Internships {
-  border-left: 5px solid #1dd1a1;
-}
-
-.experience {
-  border-left: 5px solid #54a0ff;
-}
-
-.about h1,
-.skills h1,
-.Internships h1,
-.experience h1 {
-  font-size: 2.5em;
-  margin-top: 0;
-  margin-bottom: 15px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  background: linear-gradient(90deg, #999, currentColor);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.about h2,
-.Internships h2,
-.experience h2 {
-  font-size: 1.15em;
-  line-height: 1.7;
-  font-weight: 400;
-  margin: 0;
-  opacity: 0.9;
-}
-
-.skills ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.skills button {
-  padding: 12px 24px;
-  font-size: 0.95em;
-  font-weight: 600;
-  border: none;
-  border-radius: 30px;
-  cursor: pointer;
-  background: linear-gradient(135deg, #61dafb 0%, #21a1f1 100%);
-  color: white;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(33, 161, 241, 0.3);
-}
-
-.skills button:hover {
-  transform: scale(1.05) translateY(-2px);
-  box-shadow: 0 8px 25px rgba(33, 161, 241, 0.5);
-  background: linear-gradient(135deg, #38c8ff 0%, #158fdd 100%);
-}
-
-@media (max-width: 768px) {
-  .about-header {
-    padding: 30px 15px;
-    gap: 20px;
-  }
-
-  .about,
-  .skills,
-  .Internships,
-  .experience {
-    padding: 25px;
-    border-radius: 16px;
-  }
-
-  .about h1,
-  .skills h1,
-  .Internships h1,
-  .experience h1 {
-    font-size: 2em;
-  }
-
-  .about h2,
-  .Internships h2,
-  .experience h2 {
-    font-size: 1.05em;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .about-badge { touch-action: auto; cursor: pointer; }
 }

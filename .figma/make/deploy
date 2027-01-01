@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+workspace=$(pwd -P)
+stage=$(mktemp -d /tmp/figma-portfolio-build.XXXXXX)
+trap 'rm -rf -- "$stage"' EXIT
+
+# Build from a snapshot so CRA cannot write to the dev server's shared caches.
+mkdir "$stage/node_modules"
+cp -Rp package.json public src "$stage/"
+cp -Rp node_modules/.bin node_modules/* "$stage/node_modules/"
+(cd "$stage" && BUILD_PATH="$workspace/build" npm run build)
+
+[[ -f build/index.html ]] || {
+  echo "Expected build output at build/index.html" >&2
+  exit 1
+}
+figma make deploy --build-dir build
