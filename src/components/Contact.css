@@ -4,13 +4,40 @@
 .connect h2 { font-size: clamp(84px, 12vw, 250px); }
 .connect h2 span { color: var(--accent); }
 .filmstrip { display: flex; align-items: center; gap: 1vw; justify-content: center; margin: 2vw 0 4vw; }
-.filmstrip img { width: 11vw; height: 15vw; object-fit: cover; border-radius: 1.3vw; transition: scale .5s var(--ease); }
+.filmstrip img {
+  width: 11vw;
+  height: 15vw;
+  object-fit: cover;
+  border-radius: 1.3vw;
+  transition: scale .5s var(--ease), transform .6s var(--ease), box-shadow .5s;
+}
 .filmstrip img:nth-child(3), .filmstrip img:nth-child(5) { width: 12vw; height: 16vw; --angle: 11deg; }
 .filmstrip img:nth-child(2), .filmstrip img:nth-child(6) { width: 15vw; height: 20vw; --angle: 20deg; }
 .filmstrip img:first-child, .filmstrip img:last-child { width: 21vw; height: 28vw; --angle: 24deg; }
 .filmstrip img:nth-child(-n+3) { transform: perspective(33vw) rotateY(var(--angle)); }
 .filmstrip img:nth-child(n+5) { transform: perspective(33vw) rotateY(calc(-1 * var(--angle))); }
-.filmstrip img:hover { scale: 1.04; }
+@media (prefers-reduced-motion: no-preference) {
+  .filmstrip.in-view img {
+    animation: spread-cards .85s var(--ease) var(--delay) backwards,
+      float-card 4.8s ease-in-out calc(.85s + var(--delay) * 4) infinite;
+  }
+  @keyframes spread-cards {
+    from { opacity: 0; translate: calc(var(--offset) * -8vw) 18%; scale: .76; rotate: calc(var(--offset) * -5deg); }
+    to { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; }
+  }
+  @keyframes float-card {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 min(-5px, -.7vw); }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .filmstrip img:hover {
+    z-index: 1;
+    transform: perspective(33vw) translateY(-4%) rotateY(0deg);
+    scale: 1.08;
+    box-shadow: 0 18px 36px #0005;
+  }
+}
 .connect p { font-size: clamp(17px, 1.45vw, 25px); color: #c6c4bf; max-width: 38ch; margin: 1.5em auto; letter-spacing: -.025em; }
 .socials, .social-link { display: flex; align-items: center; gap: 10px; }
 .socials .circle { font-size: 19px; }

@@ -6,7 +6,7 @@ import sunset from '../art/sunset.webp';
 import portrait from '../art/narayanan.webp';
 import chip from '../art/chip.webp';
 import sky from '../art/sky.webp';
-import bot from '../image copy.png';
+import bot from '../art/entertainment-bot.webp';
 import workspace from './lap.jpeg';
 import './Contact.css';
 
@@ -38,9 +38,10 @@ export default function Contact() {
           <p>Have a project in mind? Reach out on LinkedIn or follow my work on GitHub.</p>
           <SocialLinks />
         </div>
-        <div className="filmstrip" aria-hidden="true" data-reveal="rise">
-          {[meadow, workspace, sunset, portrait, bot, sky, chip].map(image => (
-            <img src={image} key={image} alt="" loading="lazy" />
+        <div className="filmstrip" aria-hidden="true" data-reveal="fan">
+          {[meadow, workspace, sunset, portrait, bot, sky, chip].map((image, index) => (
+            <img src={image} key={image} alt="" loading="lazy"
+              style={{ '--offset': index - 3, '--delay': `${Math.abs(index - 3) * 110}ms` }} />
           ))}
         </div>
         <footer>
