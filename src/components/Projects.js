@@ -4,11 +4,11 @@ import youtubeRag from '../art/youtube-rag.webp';
 import resumeParser from '../art/resume-ai-parser.webp';
 import yatra from '../art/srinivasa-yatra.webp';
 import blynk from '../TR.jpg';
-import esp32 from '../image copy.png';
+import esp32 from '../art/entertainment-bot.webp';
 import matlab from '../image.png';
-import camera from '../image copy 2.png';
-import sensors from '../image copy 3.png';
-import dashboard from '../image copy 4.png';
+import camera from '../art/camera-encryption.webp';
+import sensors from '../art/sensor-encryption.webp';
+import dashboard from '../art/aws-dashboard.webp';
 import './Projects.css';
 
 const projects = [
