@@ -3,7 +3,7 @@ import { FiArrowUpRight, FiMoon, FiSun, FiMenu, FiX } from 'react-icons/fi';
 import resumePdf from '../227004067_NARAYANAN.N.pdf';
 import './navibar.css';
 
-const sections = ['home', 'about', 'projects', 'contact'];
+const sections = ['home', 'about', 'skills', 'projects', 'contact'];
 
 export function Logo() {
   return (

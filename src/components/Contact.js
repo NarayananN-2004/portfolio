@@ -33,7 +33,7 @@ export default function Contact() {
     <section id="contact">
       <div className="frame">
         <div data-reveal="rise" className="connect">
-          <div className="eyebrow">03 / Contact</div>
+          <div className="eyebrow">04 / Contact</div>
           <h2>Let’s <span>talk</span></h2>
           <p>Have a project in mind? Reach out on LinkedIn or follow my work on GitHub.</p>
           <SocialLinks />

@@ -97,7 +97,7 @@ export default function Projects() {
   return (
     <section id="projects" className="frame">
       <div data-reveal="rise">
-        <div className="eyebrow">02 / Work</div>
+        <div className="eyebrow">03 / Work</div>
         <h2>Selected <span>projects</span></h2>
       </div>
       <div className="projects-grid">

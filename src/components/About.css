@@ -1,25 +1,8 @@
-.marquee {
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  line-height: 1;
-  background: var(--ink);
-  color: var(--paper);
-  font: 400 clamp(30px, 3.8vw, 72px)/1.1 var(--serif);
-  padding-block: .43em;
-  letter-spacing: -.02em;
-}
-.marquee div { flex: none; display: flex; animation: marquee 30s linear infinite; }
-.marquee span { display: flex; align-items: center; white-space: nowrap; }
-.marquee span::after { content: '✳︎'; color: var(--accent); margin-inline: 1em; font: .67em/1 Arial, sans-serif; }
-.marquee:hover div { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-100%); } }
 .bio {
   display: grid;
   grid-template-columns: 1fr 1.25fr;
   gap: 6vw;
   padding-block: clamp(76px, 9vw, 165px);
-  border-bottom: 1px solid var(--rule);
 }
 .collage { display: grid; align-items: center; }
 .collage img { display: block; width: 100%; }
