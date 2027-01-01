@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { FiPlus } from 'react-icons/fi';
 import { SkillsMarquee } from './Skills';
 import collage from '../art/portrait-collage.webp';
+import portrait from '../art/narayanan.webp';
 import './About.css';
 
 const details = [
@@ -10,12 +11,32 @@ const details = [
   ['Robotics experience', 'Through my robotics club and student projects, I’ve built a voice-controlled car, a desktop entertainment bot and a connected gas detector for deep wells.'],
 ];
 
+function Badge() {
+  const [flipped, setFlipped] = useState(false);
+  return (
+    <div className="lanyard">
+      <div className="badge-strap" aria-hidden="true">NN</div>
+      <button className="about-badge" aria-label="Flip Narayanan's ID badge"
+        aria-pressed={flipped} onClick={() => setFlipped(!flipped)}>
+        <span className="badge-face" aria-hidden={flipped}>
+          <img src={portrait} alt="" />
+          <strong>Narayanan<br /><span>N.</span></strong>
+          <span className="badge-code" />
+          <small>2027</small>
+        </span>
+        <span className="badge-face badge-back" aria-hidden={!flipped}>Web<br />Developer</span>
+      </button>
+    </div>
+  );
+}
+
 export default function About() {
   const [expanded, setExpanded] = useState(0);
   return (
     <section id="about">
       <SkillsMarquee />
       <div className="frame bio" data-reveal="rise">
+        <Badge />
         <div className="collage">
           <img src={collage} alt="Narayanan in a collage of circuitry, code and landscapes" loading="lazy" />
         </div>

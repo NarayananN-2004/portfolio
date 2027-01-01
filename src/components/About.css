@@ -1,9 +1,82 @@
 .bio {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1.25fr;
   gap: 6vw;
   padding-block: clamp(76px, 9vw, 165px);
 }
+.lanyard {
+  position: absolute;
+  top: 0;
+  left: 3%;
+  width: min(10vw, 162px);
+  container-type: inline-size;
+  transform-origin: top center;
+  transform: rotate(5deg);
+  z-index: 1;
+}
+.bio.in-view .lanyard {
+  animation: badge-drop 1.9s .12s ease-in-out backwards, badge-sway 3.6s 2.02s ease-in-out infinite alternate;
+}
+@keyframes badge-drop {
+  0% { transform: translateY(-45%) rotate(32deg); opacity: 0; }
+  34% { transform: rotate(-13deg); opacity: 1; }
+  62% { transform: rotate(11deg); }
+  83% { transform: rotate(1deg); }
+  100% { transform: rotate(5deg); }
+}
+@keyframes badge-sway { from { transform: rotate(5deg); } to { transform: rotate(-2deg); } }
+.bio.in-view .lanyard:is(:hover, :focus-within) { animation-play-state: paused; }
+.badge-strap {
+  margin: 0 auto 16cqw;
+  width: 12cqw;
+  height: 83cqw;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(90deg, #57819a, #a1c9db 18%, #87b5cc 80%, #54788c);
+  color: #163450;
+  font: 800 7cqw 'DM Sans', sans-serif;
+  writing-mode: vertical-rl;
+}
+.badge-strap::after {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  left: 47%;
+  top: 79cqw;
+  width: 6cqw;
+  height: 27cqw;
+  border: 1.8cqw solid #83929a;
+  border-radius: 8cqw;
+  box-shadow: inset 1px 0 white, 1px 1px 2px #1115;
+  z-index: 2;
+}
+.about-badge {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  transform-style: preserve-3d;
+  transform: perspective(500px) rotateY(0);
+  transition: transform .8s var(--ease);
+}
+.about-badge[aria-pressed="true"] { transform: perspective(500px) rotateY(180deg); }
+.badge-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 5cqw;
+  background: linear-gradient(140deg, #bbdcea, #78a4bb 52%, #abcbd6 72%, #668da6);
+  box-shadow: inset 0 1px 2px #fff9, 0 6px 18px #0e213330;
+  color: #091923;
+  text-align: left;
+  text-transform: uppercase;
+}
+.badge-face img { position: absolute; width: 66%; height: 56%; top: 26%; left: 17%; object-fit: cover; }
+.badge-face strong { position: absolute; left: 6%; top: 12%; font-size: 13cqw; line-height: .95; letter-spacing: -.07em; font-weight: 900; }
+.badge-face strong span { color: white; }
+.badge-code { position: absolute; left: 6%; bottom: 5%; width: 45%; height: 9%; background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 2px, currentColor 2px 5px, transparent 5px 7px); }
+.badge-face small { position: absolute; right: 6%; bottom: 6%; font: bold 7cqw var(--mono); }
+.badge-back { transform: rotateY(180deg); background: #213958; color: #ccedff; display: grid; place-content: center; font: 400 19cqw/1 Anton, sans-serif; }
 .collage { display: grid; align-items: center; }
 .collage img { display: block; width: 100%; }
 .bio h2 { font-size: clamp(50px, 6.5vw, 132px); margin-bottom: .3em; }
@@ -18,6 +91,9 @@
 .fold > div { overflow: hidden; }
 .fold[aria-hidden="false"] { grid-template-rows: 1fr; opacity: 1; }
 @media (max-width: 760px) {
+  .lanyard { width: min(22vw, 108px); left: 9%; }
+  .badge-strap { height: 62cqw; }
+  .badge-strap::after { top: 58cqw; }
   .bio { grid-template-columns: 1fr; gap: 34px; }
   .collage { width: min(84%, 375px); margin: auto; }
 }
