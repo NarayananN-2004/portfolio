@@ -35,6 +35,7 @@ const projects = [
     tech: 'Web App',
     description: 'A pilgrimage planning website for exploring destinations like Kedarnath, browsing tours and checking the 2027 Yatra schedule.',
     image: yatra, repo: 'SRINIVASA-YATRA',
+    liveUrl: 'https://srinivasa-yatra.vercel.app/',
     url: 'https://github.com/NarayananN-2004/SRINIVASA-YATRA/tree/main',
     featured: true,
   },
@@ -94,6 +95,11 @@ function Project({ project, number }) {
       <div className="fold" id={detailsId} aria-hidden={!open}>
         <div>
           <p>{description}</p>
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>
+              <span className="roll" data-label="View live app">View live app</span> <FiArrowUpRight />
+            </a>
+          )}
           <a href={project.url ?? `https://github.com/NarayananN-2004/${repo}`} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>
             <span className="roll" data-label={linkLabel}>{linkLabel}</span> <FiArrowUpRight />
           </a>

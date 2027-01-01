@@ -59,12 +59,15 @@ test('project cards expand to reveal their live app or repository links', () => 
         'href', 'https://github.com/NarayananN-2004/Youtube-rag-extension'
       );
     } else {
-      expect(card.getByRole('link').href).toMatch(/^https:\/\/github.com\/NarayananN-2004\//);
+      expect(card.getByRole('link', { name: /View on GitHub/i }).href).toMatch(/^https:\/\/github.com\/NarayananN-2004\//);
     }
     fireEvent.click(button);
     expect(card.queryByRole('link')).not.toBeInTheDocument();
   });
   fireEvent.click(screen.getByRole('button', { name: /Srinivasa Yatra/i }));
+  expect(screen.getByRole('link', { name: /View live app/i })).toHaveAttribute(
+    'href', 'https://srinivasa-yatra.vercel.app/'
+  );
   expect(screen.getByRole('link', { name: /View on GitHub/i })).toHaveAttribute(
     'href', 'https://github.com/NarayananN-2004/SRINIVASA-YATRA/tree/main'
   );
