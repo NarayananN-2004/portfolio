@@ -1,50 +1,70 @@
-import React from 'react';
-import './navibar.css';
-import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-const Navibar = () => {
-    const [isDarkMode, setIsDarkMode] = useState(false);
-    useEffect(() => {
-        document.body.style.backgroundColor = isDarkMode ? 'black' : 'white';
-        document.body.style.color = isDarkMode ? 'white' : 'black';
-    }, [isDarkMode]);
-    return (
-        <nav className="navbar">
-            <div className="container">
-                <Link className="navbar-brand" to="/">
-                    My Portfolio
-                </Link>
-                <ul className="navbar-nav">
-                    <li className="nav-item">
-                        <Link className="nav-link" to="/about">
-                            About
-                        </Link>
-                    </li>
-                    <li className="nav-item">
-                        <Link className="nav-link" to="/projects">
-                            Projects
-                        </Link>
-                    </li>
-                    <li className="nav-item">
-                        <Link className="nav-link" to="/contact">
-                            Contact
-                        </Link>
-                    </li>
-                    <li className="nav-item">
-                        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=brightness_6" />
-                        <button className="nav-link" onClick={() => setIsDarkMode(!isDarkMode)} style={{ border: 'none', background: 'transparent', color: 'inherit', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }} >
-                            <span className="material-symbols-outlined">
-                                brightness_6
-                            </span>
-                        </button>
-                    </li>
-                </ul>
+import { FiArrowUpRight, FiMoon, FiSun, FiMenu, FiX } from 'react-icons/fi';
+import resumePdf from '../resume-2027.pdf';
+import './navibar.css';
 
-            </div>
+const sections = ['home', 'about', 'skills', 'projects', 'contact'];
 
+export function Logo() {
+  return (
+    <a className="logo" href="#home" aria-label="Narayanan N, back to home">
+      NN<span>.</span>
+    </a>
+  );
+}
 
+export default function Navibar() {
+  const [dark, setDark] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('home');
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+  }, [dark]);
+
+  useEffect(() => {
+    const nodes = sections.map(id => document.getElementById(id));
+    function updateActive() {
+      setScrolled(window.scrollY > 42);
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5;
+      const current = nodes.filter(node => node.getBoundingClientRect().top <= window.innerHeight * 0.35).pop();
+      setActive(atEnd ? 'contact' : current?.id || 'home');
+    }
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive);
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('resize', updateActive);
+    };
+  }, []);
+
+  return (
+    <header className={`masthead ${scrolled || open ? 'solid' : ''}`} onKeyDown={event => event.key === 'Escape' && setOpen(false)}>
+      <div className="frame nav-content" onClick={event => {
+        if (event.target.closest('a')) setOpen(false);
+      }}>
+        <Logo />
+        <nav className={open ? 'shown' : ''} id="navigation" aria-label="Main">
+          {sections.map(id => (
+            <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>
+              <span className="roll" data-label={id}>{id}</span>
+            </a>
+          ))}
         </nav>
-
-    );
-};
-export default Navibar;
+        <div className="nav-actions">
+          <button className="icon" aria-label={dark ? 'Use light theme' : 'Use dark theme'} onClick={() => setDark(!dark)}>
+            {dark ? <FiSun /> : <FiMoon />}
+          </button>
+          <a className="pill" href={resumePdf} download="Narayanan-N-Resume-2027.pdf">
+            <span className="roll" data-label="Resume">Resume</span> <FiArrowUpRight />
+          </a>
+          <button className="icon menu" aria-label="Toggle navigation" aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>
+            {open ? <FiX /> : <FiMenu />}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}

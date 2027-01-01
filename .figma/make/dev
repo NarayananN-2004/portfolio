@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+export HOST=0.0.0.0 BROWSER=none
+# Let webpack's live-update socket use the browser's public preview port.
+export WDS_SOCKET_PORT=0
+export PORT="${PORT:?Make must supply PORT}"
+exec node node_modules/react-scripts/scripts/start.js
