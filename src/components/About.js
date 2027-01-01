@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FiPlus } from 'react-icons/fi';
+import { SkillsMarquee } from './Skills';
 import collage from '../art/portrait-collage.webp';
 import './About.css';
 
@@ -13,6 +14,7 @@ export default function About() {
   const [expanded, setExpanded] = useState(0);
   return (
     <section id="about">
+      <SkillsMarquee />
       <div className="frame bio" data-reveal="rise">
         <div className="collage">
           <img src={collage} alt="Narayanan in a collage of circuitry, code and landscapes" loading="lazy" />

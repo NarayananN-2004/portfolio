@@ -17,6 +17,16 @@ const files = [
 const last = files.length - 1;
 const number = index => String(index + 1).padStart(2, '0');
 
+export function SkillsMarquee() {
+  return (
+    <div className="marquee" aria-hidden="true">
+      {[0, 1].map(copy => (
+        <div key={copy}>{files.map(({ name }) => <span key={name}>{name}</span>)}</div>
+      ))}
+    </div>
+  );
+}
+
 function Folder({ active }) {
   return (
     <div className="folder" aria-hidden="true">

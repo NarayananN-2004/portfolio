@@ -1,3 +1,19 @@
+.marquee {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 clamp(30px, 3.8vw, 72px)/1.1 var(--serif);
+  padding-block: .43em;
+  letter-spacing: -.02em;
+}
+.marquee div { flex: none; display: flex; min-width: 100%; justify-content: space-around; animation: marquee 30s linear infinite; }
+.marquee span { display: flex; align-items: center; white-space: nowrap; }
+.marquee span::after { content: '✳︎'; color: var(--accent); margin-inline: 1em; font: .67em/1 Arial, sans-serif; }
+.marquee:hover div { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+
 .skill-track {
   --stage-height: calc(100svh - var(--nav-height));
   height: calc(var(--stage-height) + var(--steps) * clamp(200px, 35svh, 360px));
